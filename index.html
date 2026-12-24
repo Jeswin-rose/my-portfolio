@@ -2,958 +2,1410 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Jeswin Rose Antony, IMCA student and aspiring technology professional.">
-    <title>Jeswin Rose Antony | Portfolio</title>
-
-    <style>
-        :root {
-            --background: #170C10;
-            --background-light: #211116;
-            --card: #26171D;
-            --bordeaux: #542330;
-            --bordeaux-light: #713747;
-            --greige: #B8AA9A;
-            --greige-light: #D6CABB;
-            --ivory: #F1E9DF;
-            --muted: #B5A69E;
-            --border: #49313A;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: var(--background);
-            color: var(--ivory);
-            line-height: 1.7;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(23, 12, 16, 0.96);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav {
-            max-width: 1150px;
-            margin: auto;
-            padding: 17px 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .logo {
-            color: var(--greige-light);
-            font-size: 23px;
-            font-weight: 800;
-            letter-spacing: 1px;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 19px;
-            flex-wrap: wrap;
-        }
-
-        nav ul a {
-            color: var(--muted);
-            font-size: 13px;
-            transition: 0.3s;
-        }
-
-        nav ul a:hover {
-            color: var(--greige-light);
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            color: var(--greige-light);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 7px 12px;
-            font-size: 20px;
-            cursor: pointer;
-        }
-
-        main {
-            max-width: 1120px;
-            margin: auto;
-            padding: 25px;
-        }
-
-        section {
-            padding: 85px 0 25px;
-            scroll-margin-top: 65px;
-        }
-
-        .hero {
-            min-height: 82vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-        }
-
-        .intro {
-            color: var(--greige);
-            font-size: 17px;
-            letter-spacing: 2px;
-        }
-
-        .hero h1 {
-            font-size: clamp(38px, 7vw, 68px);
-            line-height: 1.15;
-            margin: 12px 0;
-            color: var(--ivory);
-        }
-
-        .hero h1 span {
-            color: var(--greige);
-        }
-
-        .hero h2 {
-            color: var(--greige-light);
-            font-size: clamp(18px, 3vw, 25px);
-            font-weight: 500;
-        }
-
-        .hero p {
-            max-width: 680px;
-            margin-top: 20px;
-            color: var(--muted);
-        }
-
-        .buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 25px;
-            border: 1px solid var(--greige);
-            border-radius: 30px;
-            color: var(--greige-light);
-            transition: 0.3s;
-        }
-
-        .btn.primary {
-            background: var(--bordeaux);
-            border-color: var(--bordeaux);
-            color: var(--ivory);
-        }
-
-        .btn:hover {
-            background: var(--greige-light);
-            color: var(--background);
-            transform: translateY(-4px);
-            box-shadow: 0 8px 22px rgba(184, 170, 154, 0.15);
-        }
-
-        .section-title {
-            color: var(--greige-light);
-            font-size: 32px;
-            margin-bottom: 30px;
-        }
-
-        .section-title span {
-            color: var(--greige);
-        }
-
-        .center-section {
-            max-width: 850px;
-            margin: auto;
-            text-align: center;
-        }
-
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 30px;
-            transition: 0.35s;
-        }
-
-        .card:hover,
-        .project-card:hover,
-        .certificate-card:hover,
-        .internship-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--greige);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-        }
-
-        .card p {
-            color: var(--muted);
-            margin-bottom: 13px;
-        }
-
-        .card p:last-child {
-            margin-bottom: 0;
-        }
-
-        .card h3 {
-            color: var(--greige-light);
-            margin-bottom: 12px;
-        }
-
-        .education-details {
-            margin-top: 10px;
-        }
-
-        .education-details p {
-            margin: 5px 0;
-        }
-
-        .education-label {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 5px 15px;
-            border-radius: 20px;
-            background: var(--bordeaux);
-            color: var(--ivory);
-            font-size: 13px;
-        }
-
-        /* SKILLS */
-
-        .skill-heading {
-            color: var(--greige-light);
-            font-size: 21px;
-            margin: 25px 0 18px;
-        }
-
-        .skills-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 22px;
-        }
-
-        .skill-circle {
-            width: 135px;
-            height: 135px;
-            border-radius: 50%;
-            background: var(--background-light);
-            border: 2px solid var(--bordeaux-light);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 13px;
-            color: var(--greige-light);
-            font-weight: 600;
-            font-size: 14px;
-            transition: 0.35s;
-        }
-
-        .skill-circle:hover {
-            background: var(--bordeaux);
-            border-color: var(--greige);
-            transform: scale(1.08);
-            box-shadow: 0 0 22px rgba(184, 170, 154, 0.15);
-        }
-
-        .soft-skills {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .soft-skill {
-            background: var(--card);
-            border: 1px solid var(--border);
-            color: var(--greige-light);
-            padding: 9px 18px;
-            border-radius: 25px;
-            transition: 0.3s;
-        }
-
-        .soft-skill:hover {
-            background: var(--bordeaux);
-            transform: translateY(-3px);
-        }
-
-        /* PROJECTS */
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-            gap: 22px;
-        }
-
-        .project-card,
-        .certificate-card,
-        .internship-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 25px;
-            transition: 0.35s;
-        }
-
-        .project-number {
-            color: var(--greige);
-            font-size: 13px;
-            letter-spacing: 2px;
-        }
-
-        .project-card h3,
-        .certificate-card h3,
-        .internship-card h3 {
-            color: var(--greige-light);
-            font-size: 20px;
-            margin: 9px 0 12px;
-        }
-
-        .project-card p,
-        .certificate-card p,
-        .internship-card p {
-            color: var(--muted);
-            font-size: 14px;
-            margin-bottom: 12px;
-        }
-
-        .technology {
-            display: inline-block;
-            background: #39252D;
-            color: var(--greige-light);
-            padding: 5px 11px;
-            border-radius: 20px;
-            font-size: 12px;
-            margin: 4px 3px 0 0;
-        }
-
-        .project-link {
-            display: inline-block;
-            color: var(--greige-light);
-            border-bottom: 1px solid var(--greige);
-            margin-top: 15px;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        .project-link:hover {
-            color: white;
-            letter-spacing: 0.3px;
-        }
-
-        .project-note {
-            color: var(--greige);
-            font-size: 12px;
-            margin-top: 14px;
-        }
-
-        /* INTERNSHIP */
-
-        .internship-card {
-            max-width: 850px;
-        }
-
-        .internship-card h4 {
-            color: var(--greige);
-            font-weight: 500;
-            margin-bottom: 12px;
-        }
-
-        /* CERTIFICATES */
-
-        .certificate-card h3 {
-            font-size: 17px;
-        }
-
-        .certificate-card p {
-            margin-bottom: 0;
-        }
-
-        .achievement-note {
-            color: var(--muted);
-            margin-top: 20px;
-            font-size: 14px;
-        }
-
-        /* CONTACT */
-
-        .contact-section {
-            text-align: center;
-            padding: 55px 25px;
-            border-radius: 25px;
-            background: linear-gradient(135deg, #542330, #321B24, #211116);
-            border: 1px solid var(--bordeaux-light);
-        }
-
-        .contact-section h2 {
-            font-size: 34px;
-            color: var(--ivory);
-            margin-bottom: 12px;
-        }
-
-        .contact-section p {
-            color: var(--greige-light);
-            margin-bottom: 25px;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .contact-button {
-            display: inline-block;
-            padding: 12px 25px;
-            border-radius: 30px;
-            background: var(--greige-light);
-            color: var(--background);
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .contact-button:hover {
-            background: white;
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px 15px;
-            margin-top: 70px;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        /* RESPONSIVE */
-
-        @media (max-width: 850px) {
-            nav {
-                flex-wrap: wrap;
-            }
-
-            nav ul {
-                gap: 12px;
-            }
-        }
-
-        @media (max-width: 650px) {
-            nav {
-                padding: 14px 18px;
-            }
-
-            .menu-toggle {
-                display: block;
-            }
-
-            nav ul {
-                display: none;
-                width: 100%;
-                flex-direction: column;
-                gap: 0;
-                padding-top: 10px;
-            }
-
-            nav ul.show {
-                display: flex;
-            }
-
-            nav ul li a {
-                display: block;
-                padding: 9px 0;
-            }
-
-            main {
-                padding: 18px;
-            }
-
-            .hero {
-                min-height: 70vh;
-            }
-
-            .section-title {
-                font-size: 28px;
-            }
-
-            .skill-circle {
-                width: 112px;
-                height: 112px;
-                font-size: 12px;
-            }
-
-            .contact-section h2 {
-                font-size: 27px;
-            }
-
-            .card {
-                padding: 22px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                scroll-behavior: auto !important;
-                transition: none !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Jeswin Rose Antony - IMCA Student, Developer and Technology Enthusiast">
+
+<title>Jeswin Rose Antony | Developer Quest</title>
+
+<style>
+:root {
+    --bg: #170C10;
+    --panel: #211116;
+    --card: #291922;
+    --wine: #542330;
+    --wine2: #713747;
+    --greige: #B8AA9A;
+    --light: #D6CABB;
+    --white: #F1E9DF;
+    --muted: #B5A69E;
+    --border: #49313A;
+    --gold: #C7A875;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(23,12,16,.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--light);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--light);
+}
+
+.menu-btn {
+    display: none;
+    color: var(--light);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1150px;
+    padding: 25px;
+    margin: auto;
+}
+
+section {
+    padding: 75px 0 30px;
+    scroll-margin-top: 65px;
+}
+
+.eyebrow {
+    color: var(--greige);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.section-title {
+    font-size: clamp(27px, 4vw, 36px);
+    color: var(--light);
+    margin-bottom: 12px;
+}
+
+.section-title span {
+    color: var(--greige);
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+/* GAME INTRO */
+
+.hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(113,55,71,.25), transparent 70%);
+    top: 0;
+    right: -100px;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.crown {
+    color: var(--gold);
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    line-height: 1.13;
+    margin: 12px 0;
+}
+
+.hero h1 span {
+    color: var(--greige);
+}
+
+.hero h2 {
+    color: var(--light);
+    font-weight: 500;
+    font-size: clamp(17px, 3vw, 24px);
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 650px;
+    margin-top: 20px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid var(--greige);
+    border-radius: 30px;
+    color: var(--light);
+    cursor: pointer;
+    transition: .3s;
+    background: transparent;
+}
+
+.btn.primary {
+    background: var(--wine);
+    border-color: var(--wine);
+    color: var(--white);
+}
+
+.btn:hover {
+    background: var(--light);
+    color: var(--bg);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(184,170,154,.13);
+}
+
+/* QUEST PROGRESS */
+
+.quest-panel {
+    margin-top: 55px;
+    padding: 22px;
+    max-width: 650px;
+    background: rgba(41,25,34,.9);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.quest-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: var(--light);
+    font-size: 14px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #44313A;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,var(--wine2),var(--greige));
+    border-radius: 20px;
+    transition: width .5s;
+}
+
+.progress-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* REALM MAP */
+
+.realm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.realm-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: .35s;
+}
+
+.realm-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--greige);
+    background: var(--card);
+}
+
+.realm-icon {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 9px;
+}
+
+.realm-card h3 {
+    font-size: 15px;
+    color: var(--light);
+}
+
+.realm-card p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* GENERAL CARDS */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 26px;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--greige);
+    box-shadow: 0 10px 25px rgba(0,0,0,.2);
+}
+
+.center {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.card p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+.card h3 {
+    color: var(--light);
+    margin-bottom: 10px;
+}
+
+/* SKILLS */
+
+.skill-group-title {
+    color: var(--greige);
+    font-size: 19px;
+    margin: 25px 0 16px;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 17px;
+}
+
+.skill {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 15px;
+    border-radius: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--light);
+    cursor: pointer;
+    transition: .35s;
+}
+
+.skill:hover {
+    transform: translateY(-7px) scale(1.03);
+    border-color: var(--greige);
+    background: var(--wine);
+}
+
+.skill-icon {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.skill small {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.soft-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.soft-skill {
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 8px 17px;
+    background: var(--panel);
+    color: var(--light);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.soft-skill:hover {
+    background: var(--wine);
+    transform: translateY(-3px);
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 20px;
+}
+
+.project-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 24px;
+    transition: .35s;
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg,var(--wine2),var(--greige));
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--greige);
+    box-shadow: 0 12px 28px rgba(0,0,0,.2);
+}
+
+.project-index {
+    color: var(--greige);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.project-card h3 {
+    color: var(--light);
+    font-size: 21px;
+    margin: 9px 0;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.tag {
+    display: inline-block;
+    background: #3A252E;
+    color: var(--light);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin: 3px 3px 3px 0;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--greige-light);
+    border-bottom: 1px solid var(--greige);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.project-link:hover {
+    color: white;
+    letter-spacing: .3px;
+}
+
+.project-status {
+    display: inline-block;
+    color: var(--greige);
+    font-size: 11px;
+    margin-top: 14px;
+}
+
+/* EXPERIENCE */
+
+.experience-card {
+    max-width: 850px;
+}
+
+.experience-card h3 {
+    color: var(--light);
+    font-size: 23px;
+}
+
+.experience-card h4 {
+    color: var(--greige);
+    font-weight: 500;
+    margin: 5px 0 14px;
+}
+
+.experience-card p {
+    color: var(--muted);
+}
+
+/* CERTIFICATES */
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 17px;
+}
+
+.certificate {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    transition: .3s;
+}
+
+.certificate:hover {
+    transform: translateY(-5px);
+    border-color: var(--greige);
+}
+
+.certificate .medal {
+    font-size: 27px;
+}
+
+.certificate h3 {
+    color: var(--light);
+    font-size: 17px;
+    margin: 9px 0;
+}
+
+.certificate p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    text-align: center;
+    padding: 50px 25px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,#542330,#321B24,#211116);
+    border: 1px solid var(--wine2);
+}
+
+.contact-box h2 {
+    color: var(--white);
+    font-size: 33px;
+}
+
+.contact-box p {
+    color: var(--light);
+    margin: 12px auto 25px;
+    max-width: 620px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 11px 23px;
+    border-radius: 30px;
+    background: var(--light);
+    color: var(--bg);
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.contact-button:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0,0,0,.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 450px;
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--greige);
+    border-radius: 18px;
+    padding: 28px;
+    text-align: center;
+    animation: appear .25s ease;
+}
+
+.modal-content h3 {
+    color: var(--light);
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.modal-close {
+    background: var(--wine);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 9px 23px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    margin-top: 65px;
+    padding: 27px 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width:760px) {
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 9px 0;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .container {
+        padding: 17px;
+    }
+
+    .quest-panel {
+        margin-top: 35px;
+    }
+
+    section {
+        padding-top: 60px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+<header>
+<nav>
+    <a class="logo" href="#home">⚜ Jeswin.</a>
 
-    <header>
-        <nav>
-            <a href="#home" class="logo">Jeswin.</a>
+    <button class="menu-btn" id="menuBtn"
+        aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-            <button class="menu-toggle" id="menuToggle"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Identity</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
 
-            <ul id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#internship">Internship</a></li>
-                <li><a href="#certificates">Certificates</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+<main class="container">
 
-    <main>
+<!-- HOME / KINGDOM -->
 
-        <!-- HOME -->
+<section class="hero" id="home">
 
-        <section class="hero" id="home">
+<div class="hero-content">
 
-            <p class="intro">HELLO, WELCOME TO MY PORTFOLIO</p>
+    <div class="crown">♛</div>
 
-            <h1>Hi, I'm <span>Jeswin Rose Antony.</span></h1>
+    <p class="eyebrow">The Developer Journey</p>
 
-            <h2>IMCA Student | Aspiring Technology Professional</h2>
+    <h1>Welcome to my <span>Developer Realm.</span></h1>
+
+    <h2>Jeswin Rose Antony | IMCA Student</h2>
+
+    <p class="hero-description">
+        An aspiring technology professional exploring programming,
+        web development, databases and data analytics.
+        Explore my projects, skills, education and learning journey
+        through this interactive portfolio.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#about" class="btn primary">✨ Begin the Journey</a>
+        <a href="#projects" class="btn">Explore Projects</a>
+        <a href="https://github.com/Jeswin-rose"
+           target="_blank" rel="noopener" class="btn">GitHub Profile ↗</a>
+    </div>
+
+    <div class="quest-panel">
+        <div class="quest-top">
+            <strong>📜 Developer Journey Progress</strong>
+            <span id="xpText">0 / 600 XP</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="progress-label" id="progressLabel">
+            Explore the six realms to complete your journey.
+        </div>
+    </div>
+
+</div>
+</section>
+
+
+<!-- REALM MAP -->
+
+<section id="map">
+
+    <p class="eyebrow">Choose Your Destination</p>
+    <h2 class="section-title">The <span>Realm Map</span></h2>
+
+    <p class="section-subtitle">
+        Select a realm to explore a different part of my developer journey.
+        Each section you visit earns journey points.
+    </p>
+
+    <div class="realm-grid">
+
+        <a href="#about" class="realm-card">
+            <span class="realm-icon">👤</span>
+            <h3>Identity Realm</h3>
+            <p>Discover who I am</p>
+        </a>
+
+        <a href="#education" class="realm-card">
+            <span class="realm-icon">🎓</span>
+            <h3>Knowledge Realm</h3>
+            <p>Explore my education</p>
+        </a>
+
+        <a href="#skills" class="realm-card">
+            <span class="realm-icon">💎</span>
+            <h3>Skill Tower</h3>
+            <p>Discover my abilities</p>
+        </a>
+
+        <a href="#projects" class="realm-card">
+            <span class="realm-icon">🚀</span>
+            <h3>Creation Realm</h3>
+            <p>Explore my projects</p>
+        </a>
+
+        <a href="#experience" class="realm-card">
+            <span class="realm-icon">💼</span>
+            <h3>Experience Realm</h3>
+            <p>My internship journey</p>
+        </a>
+
+        <a href="#achievements" class="realm-card">
+            <span class="realm-icon">🏆</span>
+            <h3>Achievement Hall</h3>
+            <p>Certificates and learning</p>
+        </a>
+
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <p class="eyebrow">Realm 01 · Identity</p>
+    <h2 class="section-title">Meet the <span>Developer</span></h2>
+
+    <div class="card center">
+
+        <h3>Jeswin Rose Antony</h3>
+
+        <p>
+            I am an Integrated Master of Computer Applications
+            (IMCA) student at Rajagiri Higher Secondary School.
+            I have an interest in programming, software development,
+            web technologies, cybersecurity and data analytics.
+        </p>
+
+        <p>
+            I enjoy learning through practical projects and exploring
+            how technology can be used to solve everyday problems.
+            My learning journey has introduced me to programming,
+            databases, application development and data visualization.
+        </p>
+
+        <p>
+            I believe in continuous learning, creativity, teamwork
+            and improving my problem-solving abilities.
+            I look forward to gaining more practical experience
+            and developing as a technology professional.
+        </p>
+
+        <div class="hero-buttons" style="justify-content:center">
+            <a class="btn primary" href="mailto:jeswinrose8@gmail.com">
+                Contact Me
+            </a>
+
+            <a class="btn" href="https://www.linkedin.com/in/jeswin-rose-antony-448506431/"
+               target="_blank" rel="noopener">LinkedIn Profile ↗</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <p class="eyebrow">Realm 02 · Knowledge</p>
+    <h2 class="section-title">Academic <span>Journey</span></h2>
+
+    <div class="card center">
+
+        <div style="font-size:35px">🎓</div>
+
+        <h3>Integrated Master of Computer Applications</h3>
+
+        <p><strong>Institution:</strong> Rajagiri Higher Secondary School</p>
+
+        <p><strong>Programme:</strong> IMCA</p>
+
+        <p><strong>Status:</strong> Currently Pursuing</p>
+
+        <p>
+            Building a foundation in computer applications,
+            programming, databases and software development.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <p class="eyebrow">Realm 03 · Skill Tower</p>
+    <h2 class="section-title">My Skill <span>Crystals</span></h2>
+
+    <p class="section-subtitle">
+        Technologies and professional competencies I am developing
+        through academics and practical projects.
+    </p>
+
+    <h3 class="skill-group-title">Technical Skills</h3>
+
+    <div class="skill-grid">
+
+        <div class="skill" onclick="showSkill('Python','Programming and application development.')">
+            <span class="skill-icon">🐍</span>
+            Python
+            <small>Programming</small>
+        </div>
+
+        <div class="skill" onclick="showSkill('C Programming','Programming fundamentals and problem-solving.')">
+            <span class="skill-icon">💻</span>
+            C Programming
+            <small>Programming</small>
+        </div>
+
+        <div class="skill" onclick="showSkill('Microsoft Power BI','Data analysis and interactive visualizations.')">
+            <span class="skill-icon">📊</span>
+            Power BI
+            <small>Data Analytics</small>
+        </div>
+
+        <div class="skill" onclick="showSkill('SQL','Working with relational databases and queries.')">
+            <span class="skill-icon">🗄️</span>
+            SQL
+            <small>Database</small>
+        </div>
+
+        <div class="skill" onclick="showSkill('PL/SQL','Procedural SQL and database programming.')">
+            <span class="skill-icon">🔷</span>
+            PL/SQL
+            <small>Database</small>
+        </div>
+
+        <div class="skill" onclick="showSkill('Data Structures','Learning data organization and fundamental structures.')">
+            <span class="skill-icon">🧩</span>
+            Data Structures
+            <small>Computer Science</small>
+        </div>
+
+        <div class="skill" onclick="showSkill('HTML & CSS','Building and styling responsive web pages.')">
+            <span class="skill-icon">🌐</span>
+            HTML & CSS
+            <small>Web Development</small>
+        </div>
+
+        <div class="skill" onclick="showSkill('Streamlit','Developing interactive Python applications.')">
+            <span class="skill-icon">⚡</span>
+            Streamlit
+            <small>Application Development</small>
+        </div>
+
+        <div class="skill" onclick="showSkill('Flask','Python web application framework.')">
+            <span class="skill-icon">🔧</span>
+            Flask
+            <small>Web Development</small>
+        </div>
+
+    </div>
+
+    <h3 class="skill-group-title">Professional Skills</h3>
+
+    <div class="soft-skills">
+        <span class="soft-skill">Communication</span>
+        <span class="soft-skill">Teamwork</span>
+        <span class="soft-skill">Problem-Solving</span>
+        <span class="soft-skill">Time Management</span>
+        <span class="soft-skill">Adaptability</span>
+        <span class="soft-skill">Creativity</span>
+        <span class="soft-skill">Continuous Learning</span>
+        <span class="soft-skill">Willingness to Learn</span>
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <p class="eyebrow">Realm 04 · Creation</p>
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <p class="section-subtitle">
+        A collection of academic and personal projects
+        developed as part of my technology learning journey.
+    </p>
+
+    <div class="project-grid">
+
+        <article class="project-card">
+            <span class="project-index">PROJECT 01</span>
+            <h3>ExpenseGuard</h3>
 
             <p>
-                I am an Integrated Master of Computer Applications student
-                interested in programming, data analytics, web development,
-                and emerging technologies. I enjoy learning through practical
-                projects and continuously developing my technical and
-                professional skills.
+                A personal expense management application that helps
+                users record income and expenses, organize transactions,
+                monitor budgets and understand spending patterns through
+                interactive dashboards and visual analytics.
             </p>
 
-            <div class="buttons">
-                <a href="#projects" class="btn primary">Explore My Projects</a>
-                <a href="#contact" class="btn">Get In Touch</a>
-                <a href="https://github.com/Jeswin-rose"
-                   target="_blank" rel="noopener" class="btn">GitHub Profile</a>
-            </div>
-
-        </section>
-
-
-        <!-- ABOUT -->
-
-        <section id="about">
-
-            <div class="center-section">
-
-                <h2 class="section-title">About <span>Me</span></h2>
-
-                <div class="card">
-
-                    <p>
-                        I am an Integrated Master of Computer Applications
-                        (IMCA) student at Rajagiri Higher Secondary School.
-                        I am interested in exploring technology and
-                        understanding how software applications can solve
-                        everyday problems.
-                    </p>
-
-                    <p>
-                        My areas of interest include Python programming,
-                        web development, database management, cybersecurity,
-                        and data analytics.
-                    </p>
-
-                    <p>
-                        I enjoy gaining practical experience by working on
-                        projects and experimenting with different technologies.
-                        I believe in continuous learning, improving my
-                        problem-solving abilities, and developing skills
-                        that prepare me for professional opportunities.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- EDUCATION -->
-
-        <section id="education">
-
-            <div class="center-section">
-
-                <h2 class="section-title">My <span>Education</span></h2>
-
-                <div class="card">
-
-                    <h3>Integrated Master of Computer Applications</h3>
-
-                    <div class="education-details">
-                        <p><strong>Institution:</strong> Rajagiri Higher Secondary School</p>
-                        <p><strong>Programme:</strong> IMCA</p>
-                        <p><strong>Status:</strong> Currently Pursuing</p>
-                    </div>
-
-                    <span class="education-label">Higher Education</span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- SKILLS -->
-
-        <section id="skills">
-
-            <h2 class="section-title">My <span>Skills</span></h2>
-
-            <h3 class="skill-heading">Technical Skills</h3>
-
-            <div class="skills-container">
-                <div class="skill-circle">Python</div>
-                <div class="skill-circle">C Programming</div>
-                <div class="skill-circle">Microsoft Power BI</div>
-                <div class="skill-circle">SQL</div>
-                <div class="skill-circle">PL/SQL</div>
-                <div class="skill-circle">Data Structures</div>
-                <div class="skill-circle">HTML & CSS</div>
-                <div class="skill-circle">Streamlit</div>
-                <div class="skill-circle">Flask</div>
-            </div>
-
-            <h3 class="skill-heading">Professional Skills</h3>
-
-            <div class="soft-skills">
-                <span class="soft-skill">Communication</span>
-                <span class="soft-skill">Teamwork</span>
-                <span class="soft-skill">Problem-Solving</span>
-                <span class="soft-skill">Time Management</span>
-                <span class="soft-skill">Adaptability</span>
-                <span class="soft-skill">Creativity</span>
-                <span class="soft-skill">Continuous Learning</span>
-            </div>
-
-        </section>
-
-
-        <!-- PROJECTS -->
-
-        <section id="projects">
-
-            <h2 class="section-title">My <span>Projects</span></h2>
-
-            <div class="grid">
-
-                <div class="project-card">
-                    <span class="project-number">PROJECT 01</span>
-                    <h3>ExpenseGuard</h3>
-                    <p>
-                        A personal expense management application designed
-                        to help users record income and expenses, organize
-                        transactions, monitor budgets, and understand spending
-                        patterns through interactive dashboards and charts.
-                    </p>
-                    <span class="technology">Python</span>
-                    <span class="technology">Streamlit</span>
-                    <span class="technology">SQLite</span>
-                    <span class="technology">Pandas</span>
-                    <span class="technology">Matplotlib</span>
-                    <p class="project-note">Add your deployed website link after publishing.</p>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-number">PROJECT 02</span>
-                    <h3>ShopEase</h3>
-                    <p>
-                        A responsive e-commerce website developed as part
-                        of a full-stack development internship task.
-                        The project focuses on a modern shopping interface
-                        and essential e-commerce interactions.
-                    </p>
-                    <span class="technology">Python</span>
-                    <span class="technology">Flask</span>
-                    <span class="technology">HTML</span>
-                    <span class="technology">CSS</span>
-                    <a class="project-link"
-                       href="https://shopease-o270.onrender.com"
-                       target="_blank" rel="noopener">
-                        View Live Project →
-                    </a>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-number">PROJECT 03</span>
-                    <h3>ScamShield</h3>
-                    <p>
-                        A rule-based scam message detection application
-                        that analyses message content and identifies
-                        suspicious patterns to help users recognize
-                        potentially fraudulent messages.
-                    </p>
-                    <span class="technology">Python</span>
-                    <span class="technology">Streamlit</span>
-                    <a class="project-link"
-                       href="https://github.com/Jeswin-rose/ScamShield"
-                       target="_blank" rel="noopener">
-                        View on GitHub →
-                    </a>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-number">PROJECT 04</span>
-                    <h3>MediCare</h3>
-                    <p>
-                        A medicine reminder web application designed
-                        to help users organize medicine schedules and
-                        manage reminders through a simple interface.
-                    </p>
-                    <span class="technology">Python</span>
-                    <span class="technology">Flask</span>
-                    <span class="technology">HTML</span>
-                    <span class="technology">CSS</span>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-number">PROJECT 05</span>
-                    <h3>TaskFlow</h3>
-                    <p>
-                        A task management application designed to organize
-                        tasks, track pending and completed activities,
-                        and provide a simple dashboard for task management.
-                    </p>
-                    <span class="technology">Web Development</span>
-                    <span class="technology">Task Management</span>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-number">PROJECT 06</span>
-                    <h3>Contact Management System</h3>
-                    <p>
-                        An application designed to organize, store,
-                        and manage contact information in one place.
-                    </p>
-                    <span class="technology">Academic Project</span>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-number">PROJECT 07</span>
-                    <h3>Interactive Escape Room</h3>
-                    <p>
-                        An interactive escape room experience where users
-                        explore challenges and solve puzzles to progress
-                        through the experience.
-                    </p>
-                    <span class="technology">Academic Project</span>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- INTERNSHIP -->
-
-        <section id="internship">
-
-            <h2 class="section-title">Internship <span>Experience</span></h2>
-
-            <div class="internship-card">
-
-                <span class="project-number">PROFESSIONAL EXPERIENCE</span>
-
-                <h3>Full Stack Developer Intern</h3>
-
-                <h4>Vinix Technology</h4>
-
-                <p>
-                    Participated in a remote internship focused on
-                    full-stack web development. As part of the internship,
-                    I worked on a responsive e-commerce website called
-                    ShopEase, focusing on website layout, responsive design,
-                    frontend development, and application functionality.
-                </p>
-
-                <span class="technology">Web Development</span>
-                <span class="technology">Responsive Design</span>
-                <span class="technology">HTML & CSS</span>
-                <span class="technology">Python</span>
-                <span class="technology">Flask</span>
-
-                <br>
-
-                <a class="project-link"
-                   href="https://shopease-o270.onrender.com"
-                   target="_blank" rel="noopener">
-                    View Internship Project →
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- CERTIFICATIONS AND ACHIEVEMENTS -->
-
-        <section id="certificates">
-
-            <h2 class="section-title">
-                Certifications & <span>Academic Development</span>
-            </h2>
-
-            <div class="grid">
-
-                <div class="certificate-card">
-                    <h3>Python – KELTRON</h3>
-                    <p>Certification of Excellence</p>
-                </div>
-
-                <div class="certificate-card">
-                    <h3>Python (Basic) – HackerRank</h3>
-                    <p>Certificate of Accomplishment</p>
-                </div>
-
-                <div class="certificate-card">
-                    <h3>Microsoft Power BI</h3>
-                    <p>Microsoft Power BI certification</p>
-                </div>
-
-                <div class="certificate-card">
-                    <h3>Business Organization and Entrepreneurship</h3>
-                    <p>Three-credit course – Certificate of Completion</p>
-                </div>
-
-                <div class="certificate-card">
-                    <h3>Foundations of Data Science, AI & Machine Learning</h3>
-                    <p>Training Programme – Certificate of Completion</p>
-                </div>
-
-            </div>
-
-            <p class="achievement-note">
-                These certifications and learning experiences reflect
-                my interest in continuously developing my technical
-                knowledge and professional skills.
+            <span class="tag">Python</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Matplotlib</span>
+
+            <p class="project-status">Live demo link to be added after deployment.</p>
+        </article>
+
+
+        <article class="project-card">
+            <span class="project-index">PROJECT 02</span>
+            <h3>ShopEase</h3>
+
+            <p>
+                A responsive e-commerce website developed during
+                my full-stack development internship. The project
+                focuses on a modern shopping interface and
+                essential e-commerce functionality.
             </p>
 
-        </section>
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+
+            <a class="project-link"
+               href="https://shopease-o270.onrender.com"
+               target="_blank" rel="noopener">
+                View ShopEase ↗
+            </a>
+        </article>
 
 
-        <!-- CONTACT -->
+        <article class="project-card">
+            <span class="project-index">PROJECT 03</span>
+            <h3>ScamShield</h3>
 
-        <section id="contact">
+            <p>
+                A rule-based scam message detection application
+                that identifies suspicious patterns in messages
+                and helps users recognize potentially fraudulent content.
+            </p>
 
-            <div class="contact-section">
+            <span class="tag">Python</span>
+            <span class="tag">Streamlit</span>
 
-                <h2>Let's Connect!</h2>
-
-                <p>
-                    Thank you for visiting my portfolio.
-                    I am always interested in learning, sharing ideas,
-                    and connecting with people in the technology field.
-                    Feel free to reach out!
-                </p>
-
-                <div class="contact-links">
-
-                    <a class="contact-button"
-                       href="mailto:jeswinrose8@gmail.com">
-                        Email Me
-                    </a>
-
-                    <a class="contact-button"
-                       href="https://github.com/Jeswin-rose"
-                       target="_blank" rel="noopener">
-                        GitHub
-                    </a>
-
-                    <a class="contact-button"
-                       href="https://www.linkedin.com/in/jeswin-rose-antony-448506431/"
-                       target="_blank" rel="noopener">
-                        LinkedIn
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
+            <a class="project-link"
+               href="https://github.com/Jeswin-rose/ScamShield"
+               target="_blank" rel="noopener">
+                View GitHub Repository ↗
+            </a>
+        </article>
 
 
-    <!-- FOOTER -->
+        <article class="project-card">
+            <span class="project-index">PROJECT 04</span>
+            <h3>MediCare</h3>
 
-    <footer>
-        <p>© 2026 Jeswin Rose Antony. All Rights Reserved.</p>
-        <p>Designed with passion for learning and technology.</p>
-    </footer>
+            <p>
+                A medicine reminder web application designed
+                to help users organize medicine schedules
+                and manage reminders through a simple interface.
+            </p>
+
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+        </article>
 
 
-    <!-- MOBILE MENU SCRIPT -->
+        <article class="project-card">
+            <span class="project-index">PROJECT 05</span>
+            <h3>TaskFlow</h3>
 
-    <script>
-        const menuToggle = document.getElementById("menuToggle");
-        const navLinks = document.getElementById("navLinks");
+            <p>
+                A task management application that helps users
+                organize tasks, view pending activities and
+                track completed tasks through a dashboard.
+            </p>
 
-        menuToggle.addEventListener("click", function () {
-            navLinks.classList.toggle("show");
+            <span class="tag">Python</span>
+            <span class="tag">Web Development</span>
+        </article>
 
-            const isOpen = navLinks.classList.contains("show");
-            menuToggle.setAttribute("aria-expanded", isOpen);
-            menuToggle.textContent = isOpen ? "✕" : "☰";
-        });
 
-        document.querySelectorAll("#navLinks a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                navLinks.classList.remove("show");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.textContent = "☰";
-            });
-        });
-    </script>
+        <article class="project-card">
+            <span class="project-index">PROJECT 06</span>
+            <h3>Contact Management System</h3>
+
+            <p>
+                An application designed to organize, store
+                and manage contact information in one place.
+            </p>
+
+            <span class="tag">Academic Project</span>
+        </article>
+
+
+        <article class="project-card">
+            <span class="project-index">PROJECT 07</span>
+            <h3>Interactive Escape Room</h3>
+
+            <p>
+                An interactive experience in which users
+                explore challenges and solve puzzles to
+                progress through the activity.
+            </p>
+
+            <span class="tag">Academic Project</span>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- INTERNSHIP -->
+
+<section id="experience">
+
+    <p class="eyebrow">Realm 05 · Experience</p>
+    <h2 class="section-title">Professional <span>Experience</span></h2>
+
+    <div class="card experience-card">
+
+        <div style="font-size:30px">💼</div>
+
+        <h3>Full Stack Developer Intern</h3>
+
+        <h4>Vinix Technology · Remote Internship</h4>
+
+        <p>
+            Participated in a remote internship focused on
+            full-stack web development. As part of the internship,
+            I worked on ShopEase, a responsive e-commerce website.
+            The project involved building a modern web interface,
+            working on responsive layouts and developing
+            application functionality.
+        </p>
+
+        <span class="tag">Web Development</span>
+        <span class="tag">Responsive Design</span>
+        <span class="tag">Python</span>
+        <span class="tag">Flask</span>
+        <span class="tag">HTML & CSS</span>
+
+        <br>
+
+        <a class="project-link"
+           href="https://shopease-o270.onrender.com"
+           target="_blank" rel="noopener">
+            Explore Internship Project ↗
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements">
+
+    <p class="eyebrow">Realm 06 · Achievement Hall</p>
+    <h2 class="section-title">Certificates & <span>Achievements</span></h2>
+
+    <p class="section-subtitle">
+        Certifications and learning experiences gained
+        through courses and professional development.
+    </p>
+
+    <div class="certificate-grid">
+
+        <div class="certificate">
+            <div class="medal">🏅</div>
+            <h3>Python – KELTRON</h3>
+            <p>Certification of Excellence</p>
+        </div>
+
+        <div class="certificate">
+            <div class="medal">🏅</div>
+            <h3>Python (Basic) – HackerRank</h3>
+            <p>Certificate of Accomplishment</p>
+        </div>
+
+        <div class="certificate">
+            <div class="medal">📊</div>
+            <h3>Microsoft Power BI</h3>
+            <p>Power BI certification</p>
+        </div>
+
+        <div class="certificate">
+            <div class="medal">📚</div>
+            <h3>Business Organization and Entrepreneurship</h3>
+            <p>Three-credit course – Certificate of Completion</p>
+        </div>
+
+        <div class="certificate">
+            <div class="medal">🤖</div>
+            <h3>Foundations of Data Science, AI & Machine Learning</h3>
+            <p>Training Programme – Certificate of Completion</p>
+        </div>
+
+    </div>
+
+    <div class="card" style="margin-top:22px">
+        <h3>Continuous Learning</h3>
+        <p>
+            I continue to develop my knowledge through academic
+            learning, certifications, programming practice,
+            personal projects and practical development experiences.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="contact-box">
+
+        <p class="eyebrow">The Journey Continues</p>
+
+        <h2>Let's Connect!</h2>
+
+        <p>
+            Thank you for exploring my developer journey.
+            I am interested in learning, sharing ideas,
+            collaborating on projects and connecting
+            with people in the technology field.
+        </p>
+
+        <div class="contact-links">
+
+            <a class="contact-button"
+               href="mailto:jeswinrose8@gmail.com">
+                ✉ Email Me
+            </a>
+
+            <a class="contact-button"
+               href="https://github.com/Jeswin-rose"
+               target="_blank" rel="noopener">
+                GitHub ↗
+            </a>
+
+            <a class="contact-button"
+               href="https://www.linkedin.com/in/jeswin-rose-antony-448506431/"
+               target="_blank" rel="noopener">
+                LinkedIn ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- SKILL INFORMATION MODAL -->
+
+<div class="modal" id="skillModal" role="dialog"
+     aria-modal="true" aria-labelledby="modalTitle">
+
+    <div class="modal-content">
+        <h3 id="modalTitle">Skill</h3>
+        <p id="modalDescription"></p>
+        <button class="modal-close" onclick="closeSkill()">Close</button>
+    </div>
+
+</div>
+
+
+<footer>
+    <p>© 2026 Jeswin Rose Antony</p>
+    <p>Code • Create • Keep Learning</p>
+</footer>
+
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
+
+    const open = navLinks.classList.contains("show");
+    menuBtn.textContent = open ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", open);
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+    });
+});
+
+
+// SKILL POPUP
+
+function showSkill(name, description) {
+    document.getElementById("modalTitle").textContent = name;
+    document.getElementById("modalDescription").textContent = description;
+    document.getElementById("skillModal").classList.add("show");
+}
+
+function closeSkill() {
+    document.getElementById("skillModal").classList.remove("show");
+}
+
+document.getElementById("skillModal").addEventListener("click", function(e) {
+    if (e.target === this) closeSkill();
+});
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeSkill();
+});
+
+
+// QUEST PROGRESS
+// Each realm awards XP only once during the current visit.
+
+const realms = [
+    "about",
+    "education",
+    "skills",
+    "projects",
+    "experience",
+    "achievements"
+];
+
+let completedRealms = new Set();
+
+function updateProgress(id) {
+    if (!realms.includes(id) || completedRealms.has(id)) return;
+
+    completedRealms.add(id);
+
+    const xp = completedRealms.size * 100;
+    const percent = (xp / 600) * 100;
+
+    document.getElementById("xpText").textContent =
+        xp + " / 600 XP";
+
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+
+    if (xp === 600) {
+        document.getElementById("progressLabel").textContent =
+            "🏆 All six realms explored! Journey completed.";
+    } else {
+        document.getElementById("progressLabel").textContent =
+            completedRealms.size + " of 6 realms explored. Keep going!";
+    }
+}
+
+
+// Detect when a section becomes visible.
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            updateProgress(entry.target.id);
+        }
+    });
+}, {
+    threshold: 0.25
+});
+
+realms.forEach(id => {
+    const section = document.getElementById(id);
+    if (section) observer.observe(section);
+});
+
+</script>
 
 </body>
 </html>
