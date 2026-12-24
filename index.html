@@ -4,9 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Jeswin Rose Antony, IMCA student and aspiring technology professional.">
     <title>Jeswin Rose Antony | Portfolio</title>
 
     <style>
+        :root {
+            --background: #170C10;
+            --background-light: #211116;
+            --card: #26171D;
+            --bordeaux: #542330;
+            --bordeaux-light: #713747;
+            --greige: #B8AA9A;
+            --greige-light: #D6CABB;
+            --ivory: #F1E9DF;
+            --muted: #B5A69E;
+            --border: #49313A;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -16,63 +30,72 @@
 
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
-            background: #100e1b;
-            color: #f5f0ff;
+            background: var(--background);
+            color: var(--ivory);
             line-height: 1.7;
         }
 
         a {
-            text-decoration: none;
             color: inherit;
+            text-decoration: none;
         }
-
-        /* NAVIGATION */
 
         header {
             position: sticky;
             top: 0;
-            z-index: 100;
-            background: rgba(16, 14, 27, 0.96);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid #392d52;
+            z-index: 1000;
+            background: rgba(23, 12, 16, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
         }
 
         nav {
             max-width: 1150px;
             margin: auto;
-            padding: 18px 25px;
+            padding: 17px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            gap: 20px;
         }
 
         .logo {
-            font-size: 22px;
-            font-weight: bold;
-            color: #c9a7ff;
+            color: var(--greige-light);
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
         }
 
         nav ul {
             display: flex;
             list-style: none;
-            gap: 22px;
+            gap: 19px;
             flex-wrap: wrap;
         }
 
         nav ul a {
-            color: #c8bfd8;
-            font-size: 14px;
+            color: var(--muted);
+            font-size: 13px;
             transition: 0.3s;
         }
 
         nav ul a:hover {
-            color: #c9a7ff;
+            color: var(--greige-light);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            color: var(--greige-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 20px;
+            cursor: pointer;
         }
 
         main {
-            max-width: 1100px;
+            max-width: 1120px;
             margin: auto;
             padding: 25px;
         }
@@ -82,181 +105,244 @@
             scroll-margin-top: 65px;
         }
 
-        /* HOME */
-
         .hero {
-            min-height: 80vh;
+            min-height: 82vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            align-items: flex-start;
         }
 
         .intro {
-            font-size: 20px;
-            color: #c9a7ff;
-            font-weight: 500;
+            color: var(--greige);
+            font-size: 17px;
+            letter-spacing: 2px;
         }
 
         .hero h1 {
             font-size: clamp(38px, 7vw, 68px);
             line-height: 1.15;
-            margin: 10px 0;
-            color: #ffffff;
+            margin: 12px 0;
+            color: var(--ivory);
+        }
+
+        .hero h1 span {
+            color: var(--greige);
         }
 
         .hero h2 {
-            font-size: 23px;
-            font-weight: normal;
-            color: #c9a7ff;
+            color: var(--greige-light);
+            font-size: clamp(18px, 3vw, 25px);
+            font-weight: 500;
         }
 
         .hero p {
-            color: #bdb4cf;
-            max-width: 650px;
-            margin-top: 18px;
+            max-width: 680px;
+            margin-top: 20px;
+            color: var(--muted);
         }
 
         .buttons {
             display: flex;
             gap: 15px;
-            margin-top: 28px;
             flex-wrap: wrap;
+            margin-top: 30px;
         }
 
         .btn {
-            padding: 12px 23px;
-            border: 1px solid #b99aff;
+            display: inline-block;
+            padding: 12px 25px;
+            border: 1px solid var(--greige);
             border-radius: 30px;
-            color: #d8c5ff;
+            color: var(--greige-light);
             transition: 0.3s;
         }
 
         .btn.primary {
-            background: #b99aff;
-            color: #180e25;
-            font-weight: bold;
+            background: var(--bordeaux);
+            border-color: var(--bordeaux);
+            color: var(--ivory);
         }
 
         .btn:hover {
-            background: #d8c5ff;
-            color: #180e25;
-            transform: translateY(-3px);
+            background: var(--greige-light);
+            color: var(--background);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(184, 170, 154, 0.15);
         }
 
-        /* SECTION HEADINGS */
-
         .section-title {
+            color: var(--greige-light);
             font-size: 32px;
-            color: #c9a7ff;
-            margin-bottom: 28px;
+            margin-bottom: 30px;
         }
 
         .section-title span {
-            color: #e0d1ff;
+            color: var(--greige);
         }
 
-        /* ABOUT AND EDUCATION */
-
         .center-section {
-            text-align: center;
-            max-width: 800px;
+            max-width: 850px;
             margin: auto;
+            text-align: center;
         }
 
         .card {
-            background: #1c182b;
-            border: 1px solid #392d52;
+            background: var(--card);
+            border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 28px;
-            transition: 0.3s;
+            padding: 30px;
+            transition: 0.35s;
         }
 
-        .card:hover {
-            border-color: #b99aff;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(185, 154, 255, 0.08);
-        }
-
-        .card h3 {
-            color: #e0d1ff;
-            margin-bottom: 12px;
+        .card:hover,
+        .project-card:hover,
+        .certificate-card:hover,
+        .internship-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--greige);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
         }
 
         .card p {
-            color: #c3bad2;
-            margin-bottom: 10px;
+            color: var(--muted);
+            margin-bottom: 13px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card h3 {
+            color: var(--greige-light);
+            margin-bottom: 12px;
+        }
+
+        .education-details {
+            margin-top: 10px;
+        }
+
+        .education-details p {
+            margin: 5px 0;
+        }
+
+        .education-label {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: var(--bordeaux);
+            color: var(--ivory);
+            font-size: 13px;
         }
 
         /* SKILLS */
+
+        .skill-heading {
+            color: var(--greige-light);
+            font-size: 21px;
+            margin: 25px 0 18px;
+        }
 
         .skills-container {
             display: flex;
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
-            gap: 25px;
+            gap: 22px;
         }
 
         .skill-circle {
             width: 135px;
             height: 135px;
             border-radius: 50%;
-            background: #211a33;
-            border: 2px solid #b99aff;
+            background: var(--background-light);
+            border: 2px solid var(--bordeaux-light);
             display: flex;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 12px;
-            color: #e0d1ff;
+            padding: 13px;
+            color: var(--greige-light);
             font-weight: 600;
-            transition: 0.3s;
+            font-size: 14px;
+            transition: 0.35s;
         }
 
         .skill-circle:hover {
-            background: #b99aff;
-            color: #180e25;
+            background: var(--bordeaux);
+            border-color: var(--greige);
             transform: scale(1.08);
-            box-shadow: 0 0 22px rgba(185, 154, 255, 0.3);
+            box-shadow: 0 0 22px rgba(184, 170, 154, 0.15);
+        }
+
+        .soft-skills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .soft-skill {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--greige-light);
+            padding: 9px 18px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .soft-skill:hover {
+            background: var(--bordeaux);
+            transform: translateY(-3px);
         }
 
         /* PROJECTS */
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
             gap: 22px;
         }
 
-        .project-card {
-            background: #1c182b;
-            border: 1px solid #392d52;
+        .project-card,
+        .certificate-card,
+        .internship-card {
+            background: var(--card);
+            border: 1px solid var(--border);
             border-radius: 18px;
             padding: 25px;
-            transition: 0.3s;
+            transition: 0.35s;
         }
 
-        .project-card:hover {
-            transform: translateY(-6px);
-            border-color: #b99aff;
+        .project-number {
+            color: var(--greige);
+            font-size: 13px;
+            letter-spacing: 2px;
         }
 
-        .project-card h3 {
-            color: #d8c5ff;
-            font-size: 21px;
-            margin-bottom: 12px;
+        .project-card h3,
+        .certificate-card h3,
+        .internship-card h3 {
+            color: var(--greige-light);
+            font-size: 20px;
+            margin: 9px 0 12px;
         }
 
-        .project-card p {
-            color: #c3bad2;
+        .project-card p,
+        .certificate-card p,
+        .internship-card p {
+            color: var(--muted);
+            font-size: 14px;
             margin-bottom: 12px;
         }
 
         .technology {
             display: inline-block;
-            background: #302442;
-            color: #d8c5ff;
-            padding: 5px 12px;
+            background: #39252D;
+            color: var(--greige-light);
+            padding: 5px 11px;
             border-radius: 20px;
             font-size: 12px;
             margin: 4px 3px 0 0;
@@ -264,55 +350,70 @@
 
         .project-link {
             display: inline-block;
-            color: #c9a7ff;
-            margin-top: 12px;
+            color: var(--greige-light);
+            border-bottom: 1px solid var(--greige);
+            margin-top: 15px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .project-link:hover {
+            color: white;
+            letter-spacing: 0.3px;
+        }
+
+        .project-note {
+            color: var(--greige);
+            font-size: 12px;
+            margin-top: 14px;
+        }
+
+        /* INTERNSHIP */
+
+        .internship-card {
+            max-width: 850px;
+        }
+
+        .internship-card h4 {
+            color: var(--greige);
+            font-weight: 500;
+            margin-bottom: 12px;
         }
 
         /* CERTIFICATES */
 
-        .certificate-card {
-            background: #1c182b;
-            border: 1px solid #392d52;
-            border-radius: 15px;
-            padding: 23px;
-            transition: 0.3s;
-        }
-
-        .certificate-card:hover {
-            border-color: #b99aff;
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(185, 154, 255, 0.08);
-        }
-
         .certificate-card h3 {
-            color: #d8c5ff;
             font-size: 17px;
-            margin-bottom: 10px;
         }
 
         .certificate-card p {
-            color: #c3bad2;
+            margin-bottom: 0;
+        }
+
+        .achievement-note {
+            color: var(--muted);
+            margin-top: 20px;
+            font-size: 14px;
         }
 
         /* CONTACT */
 
         .contact-section {
             text-align: center;
-            padding: 50px 25px;
+            padding: 55px 25px;
             border-radius: 25px;
-            background: linear-gradient(135deg, #302044, #24172f, #35264c);
-            border: 1px solid #765c9c;
-            box-shadow: 0 10px 35px rgba(185, 154, 255, 0.08);
+            background: linear-gradient(135deg, #542330, #321B24, #211116);
+            border: 1px solid var(--bordeaux-light);
         }
 
         .contact-section h2 {
             font-size: 34px;
-            color: #e0d1ff;
+            color: var(--ivory);
             margin-bottom: 12px;
         }
 
         .contact-section p {
-            color: #d1c4df;
+            color: var(--greige-light);
             margin-bottom: 25px;
         }
 
@@ -327,52 +428,98 @@
             display: inline-block;
             padding: 12px 25px;
             border-radius: 30px;
-            background: #b99aff;
-            color: #180e25;
+            background: var(--greige-light);
+            color: var(--background);
             font-weight: bold;
             transition: 0.3s;
         }
 
         .contact-button:hover {
-            background: #d8c5ff;
+            background: white;
             transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         }
 
         footer {
             text-align: center;
             padding: 30px 15px;
             margin-top: 70px;
-            border-top: 1px solid #302644;
-            color: #a99bb9;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 14px;
         }
 
-        /* MOBILE RESPONSIVE */
+        /* RESPONSIVE */
 
-        @media (max-width: 650px) {
+        @media (max-width: 850px) {
             nav {
-                justify-content: center;
+                flex-wrap: wrap;
             }
 
             nav ul {
-                justify-content: center;
                 gap: 12px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                padding: 14px 18px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                padding-top: 10px;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 9px 0;
+            }
+
+            main {
+                padding: 18px;
             }
 
             .hero {
-                min-height: 65vh;
+                min-height: 70vh;
+            }
+
+            .section-title {
+                font-size: 28px;
             }
 
             .skill-circle {
-                width: 115px;
-                height: 115px;
-                font-size: 14px;
+                width: 112px;
+                height: 112px;
+                font-size: 12px;
             }
 
             .contact-section h2 {
                 font-size: 27px;
             }
+
+            .card {
+                padding: 22px;
+            }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
     </style>
 </head>
 
@@ -384,18 +531,22 @@
         <nav>
             <a href="#home" class="logo">Jeswin.</a>
 
-            <ul>
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">☰</button>
+
+            <ul id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#internship">Internship</a></li>
                 <li><a href="#certificates">Certificates</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
-
 
     <main>
 
@@ -403,27 +554,25 @@
 
         <section class="hero" id="home">
 
-            <p class="intro">Hi, I'm</p>
+            <p class="intro">HELLO, WELCOME TO MY PORTFOLIO</p>
 
-            <h1>Jeswin Rose Antony.</h1>
+            <h1>Hi, I'm <span>Jeswin Rose Antony.</span></h1>
 
             <h2>IMCA Student | Aspiring Technology Professional</h2>
 
             <p>
-                I am passionate about learning technology, exploring new ideas,
-                and building projects that solve real-world problems.
+                I am an Integrated Master of Computer Applications student
+                interested in programming, data analytics, web development,
+                and emerging technologies. I enjoy learning through practical
+                projects and continuously developing my technical and
+                professional skills.
             </p>
 
             <div class="buttons">
-
-                <a href="#projects" class="btn primary">
-                    View My Projects
-                </a>
-
-                <a href="#contact" class="btn">
-                    Contact Me
-                </a>
-
+                <a href="#projects" class="btn primary">Explore My Projects</a>
+                <a href="#contact" class="btn">Get In Touch</a>
+                <a href="https://github.com/Jeswin-rose"
+                   target="_blank" rel="noopener" class="btn">GitHub Profile</a>
             </div>
 
         </section>
@@ -435,27 +584,30 @@
 
             <div class="center-section">
 
-                <h2 class="section-title">
-                    About <span>Me</span>
-                </h2>
+                <h2 class="section-title">About <span>Me</span></h2>
 
                 <div class="card">
 
                     <p>
                         I am an Integrated Master of Computer Applications
                         (IMCA) student at Rajagiri Higher Secondary School.
+                        I am interested in exploring technology and
+                        understanding how software applications can solve
+                        everyday problems.
                     </p>
 
                     <p>
-                        I am interested in programming, data, artificial
-                        intelligence, and emerging technologies.
+                        My areas of interest include Python programming,
+                        web development, database management, cybersecurity,
+                        and data analytics.
                     </p>
 
                     <p>
-                        I enjoy learning through practical work and developing
-                        applications that solve everyday problems.
-                        I am continuously improving my technical knowledge
-                        and exploring new technologies.
+                        I enjoy gaining practical experience by working on
+                        projects and experimenting with different technologies.
+                        I believe in continuous learning, improving my
+                        problem-solving abilities, and developing skills
+                        that prepare me for professional opportunities.
                     </p>
 
                 </div>
@@ -471,19 +623,19 @@
 
             <div class="center-section">
 
-                <h2 class="section-title">
-                    My <span>Education</span>
-                </h2>
+                <h2 class="section-title">My <span>Education</span></h2>
 
                 <div class="card">
 
                     <h3>Integrated Master of Computer Applications</h3>
 
-                    <p>IMCA</p>
+                    <div class="education-details">
+                        <p><strong>Institution:</strong> Rajagiri Higher Secondary School</p>
+                        <p><strong>Programme:</strong> IMCA</p>
+                        <p><strong>Status:</strong> Currently Pursuing</p>
+                    </div>
 
-                    <p>Rajagiri Higher Secondary School</p>
-
-                    <p>Currently Pursuing</p>
+                    <span class="education-label">Higher Education</span>
 
                 </div>
 
@@ -496,24 +648,32 @@
 
         <section id="skills">
 
-            <h2 class="section-title">
-                My <span>Skills</span>
-            </h2>
+            <h2 class="section-title">My <span>Skills</span></h2>
+
+            <h3 class="skill-heading">Technical Skills</h3>
 
             <div class="skills-container">
-
                 <div class="skill-circle">Python</div>
-
-                <div class="skill-circle">Microsoft Power BI</div>
-
                 <div class="skill-circle">C Programming</div>
-
+                <div class="skill-circle">Microsoft Power BI</div>
                 <div class="skill-circle">SQL</div>
-
                 <div class="skill-circle">PL/SQL</div>
-
                 <div class="skill-circle">Data Structures</div>
+                <div class="skill-circle">HTML & CSS</div>
+                <div class="skill-circle">Streamlit</div>
+                <div class="skill-circle">Flask</div>
+            </div>
 
+            <h3 class="skill-heading">Professional Skills</h3>
+
+            <div class="soft-skills">
+                <span class="soft-skill">Communication</span>
+                <span class="soft-skill">Teamwork</span>
+                <span class="soft-skill">Problem-Solving</span>
+                <span class="soft-skill">Time Management</span>
+                <span class="soft-skill">Adaptability</span>
+                <span class="soft-skill">Creativity</span>
+                <span class="soft-skill">Continuous Learning</span>
             </div>
 
         </section>
@@ -523,79 +683,110 @@
 
         <section id="projects">
 
-            <h2 class="section-title">
-                My <span>Projects</span>
-            </h2>
+            <h2 class="section-title">My <span>Projects</span></h2>
 
             <div class="grid">
 
                 <div class="project-card">
-
-                    <h3>MediCare</h3>
-
+                    <span class="project-number">PROJECT 01</span>
+                    <h3>ExpenseGuard</h3>
                     <p>
-                        A medicine reminder web application designed
-                        to help users manage their medicine schedules.
+                        A personal expense management application designed
+                        to help users record income and expenses, organize
+                        transactions, monitor budgets, and understand spending
+                        patterns through interactive dashboards and charts.
                     </p>
+                    <span class="technology">Python</span>
+                    <span class="technology">Streamlit</span>
+                    <span class="technology">SQLite</span>
+                    <span class="technology">Pandas</span>
+                    <span class="technology">Matplotlib</span>
+                    <p class="project-note">Add your deployed website link after publishing.</p>
+                </div>
 
+                <div class="project-card">
+                    <span class="project-number">PROJECT 02</span>
+                    <h3>ShopEase</h3>
+                    <p>
+                        A responsive e-commerce website developed as part
+                        of a full-stack development internship task.
+                        The project focuses on a modern shopping interface
+                        and essential e-commerce interactions.
+                    </p>
                     <span class="technology">Python</span>
                     <span class="technology">Flask</span>
                     <span class="technology">HTML</span>
                     <span class="technology">CSS</span>
-
+                    <a class="project-link"
+                       href="https://shopease-o270.onrender.com"
+                       target="_blank" rel="noopener">
+                        View Live Project →
+                    </a>
                 </div>
 
-
                 <div class="project-card">
-
+                    <span class="project-number">PROJECT 03</span>
                     <h3>ScamShield</h3>
-
                     <p>
-                        A rule-based scam message detection system
-                        that identifies suspicious patterns in messages.
+                        A rule-based scam message detection application
+                        that analyses message content and identifies
+                        suspicious patterns to help users recognize
+                        potentially fraudulent messages.
                     </p>
-
                     <span class="technology">Python</span>
                     <span class="technology">Streamlit</span>
-
-                    <br>
-
                     <a class="project-link"
                        href="https://github.com/Jeswin-rose/ScamShield"
-                       target="_blank"
-                       rel="noopener">
-                        View Project on GitHub →
+                       target="_blank" rel="noopener">
+                        View on GitHub →
                     </a>
-
                 </div>
 
+                <div class="project-card">
+                    <span class="project-number">PROJECT 04</span>
+                    <h3>MediCare</h3>
+                    <p>
+                        A medicine reminder web application designed
+                        to help users organize medicine schedules and
+                        manage reminders through a simple interface.
+                    </p>
+                    <span class="technology">Python</span>
+                    <span class="technology">Flask</span>
+                    <span class="technology">HTML</span>
+                    <span class="technology">CSS</span>
+                </div>
 
                 <div class="project-card">
+                    <span class="project-number">PROJECT 05</span>
+                    <h3>TaskFlow</h3>
+                    <p>
+                        A task management application designed to organize
+                        tasks, track pending and completed activities,
+                        and provide a simple dashboard for task management.
+                    </p>
+                    <span class="technology">Web Development</span>
+                    <span class="technology">Task Management</span>
+                </div>
 
+                <div class="project-card">
+                    <span class="project-number">PROJECT 06</span>
                     <h3>Contact Management System</h3>
-
                     <p>
                         An application designed to organize, store,
                         and manage contact information in one place.
                     </p>
-
-                    <span class="technology">Project</span>
-
+                    <span class="technology">Academic Project</span>
                 </div>
 
-
                 <div class="project-card">
-
+                    <span class="project-number">PROJECT 07</span>
                     <h3>Interactive Escape Room</h3>
-
                     <p>
-                        An interactive escape room experience where
-                        users explore challenges and solve puzzles
-                        to progress through the game.
+                        An interactive escape room experience where users
+                        explore challenges and solve puzzles to progress
+                        through the experience.
                     </p>
-
-                    <span class="technology">Project</span>
-
+                    <span class="technology">Academic Project</span>
                 </div>
 
             </div>
@@ -603,12 +794,53 @@
         </section>
 
 
-        <!-- CERTIFICATES -->
+        <!-- INTERNSHIP -->
+
+        <section id="internship">
+
+            <h2 class="section-title">Internship <span>Experience</span></h2>
+
+            <div class="internship-card">
+
+                <span class="project-number">PROFESSIONAL EXPERIENCE</span>
+
+                <h3>Full Stack Developer Intern</h3>
+
+                <h4>Vinix Technology</h4>
+
+                <p>
+                    Participated in a remote internship focused on
+                    full-stack web development. As part of the internship,
+                    I worked on a responsive e-commerce website called
+                    ShopEase, focusing on website layout, responsive design,
+                    frontend development, and application functionality.
+                </p>
+
+                <span class="technology">Web Development</span>
+                <span class="technology">Responsive Design</span>
+                <span class="technology">HTML & CSS</span>
+                <span class="technology">Python</span>
+                <span class="technology">Flask</span>
+
+                <br>
+
+                <a class="project-link"
+                   href="https://shopease-o270.onrender.com"
+                   target="_blank" rel="noopener">
+                    View Internship Project →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CERTIFICATIONS AND ACHIEVEMENTS -->
 
         <section id="certificates">
 
             <h2 class="section-title">
-                Certificates & <span>Achievements</span>
+                Certifications & <span>Academic Development</span>
             </h2>
 
             <div class="grid">
@@ -618,34 +850,33 @@
                     <p>Certification of Excellence</p>
                 </div>
 
-
-                <div class="certificate-card">
-                    <h3>Business Organization and Entrepreneurship</h3>
-                    <p>Certificate of Completion</p>
-                </div>
-
-
-                <div class="certificate-card">
-                    <h3>
-                        Foundations of Data Science, AI & Machine Learning
-                        Training Programme
-                    </h3>
-                    <p>Certificate of Completion</p>
-                </div>
-
-
                 <div class="certificate-card">
                     <h3>Python (Basic) – HackerRank</h3>
                     <p>Certificate of Accomplishment</p>
                 </div>
 
-
                 <div class="certificate-card">
                     <h3>Microsoft Power BI</h3>
-                    <p>Certificate</p>
+                    <p>Microsoft Power BI certification</p>
+                </div>
+
+                <div class="certificate-card">
+                    <h3>Business Organization and Entrepreneurship</h3>
+                    <p>Three-credit course – Certificate of Completion</p>
+                </div>
+
+                <div class="certificate-card">
+                    <h3>Foundations of Data Science, AI & Machine Learning</h3>
+                    <p>Training Programme – Certificate of Completion</p>
                 </div>
 
             </div>
+
+            <p class="achievement-note">
+                These certifications and learning experiences reflect
+                my interest in continuously developing my technical
+                knowledge and professional skills.
+            </p>
 
         </section>
 
@@ -660,7 +891,8 @@
 
                 <p>
                     Thank you for visiting my portfolio.
-                    I would love to connect and share ideas.
+                    I am always interested in learning, sharing ideas,
+                    and connecting with people in the technology field.
                     Feel free to reach out!
                 </p>
 
@@ -673,15 +905,13 @@
 
                     <a class="contact-button"
                        href="https://github.com/Jeswin-rose"
-                       target="_blank"
-                       rel="noopener">
+                       target="_blank" rel="noopener">
                         GitHub
                     </a>
 
                     <a class="contact-button"
                        href="https://www.linkedin.com/in/jeswin-rose-antony-448506431/"
-                       target="_blank"
-                       rel="noopener">
+                       target="_blank" rel="noopener">
                         LinkedIn
                     </a>
 
@@ -698,7 +928,32 @@
 
     <footer>
         <p>© 2026 Jeswin Rose Antony. All Rights Reserved.</p>
+        <p>Designed with passion for learning and technology.</p>
     </footer>
+
+
+    <!-- MOBILE MENU SCRIPT -->
+
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+        document.querySelectorAll("#navLinks a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("show");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+            });
+        });
+    </script>
 
 </body>
 </html>
